@@ -1,0 +1,41 @@
+[Project #2 - Concurrent Index - CMU 15-721 :: Database Systems (Spring 2016)](http://15721.courses.cs.cmu.edu/spring2016/project2.html)
+
+# B+ Tree
+# Bw Tree
+# Code Structure
+* Interface [index.h](https://github.com/cmu-db/peloton/blob/master/src/backend/index/index.h#L102)
+  * Mutators
+  	* // insert an index entry linked to given tuple
+  	* `virtual bool InsertEntry(const storage::Tuple *key, const ItemPointer location) = 0;`
+  	* // delete the index entry linked to given tuple and location
+  	* `virtual bool DeleteEntry(const storage::Tuple *key, const ItemPointer location) = 0;`
+  * Accessors
+  	* // scan all keys in the index matching an arbitrary key
+  	* // scan the entire index, working like a sort
+  * STATS
+  * Utilities
+	* // Generic key comparator between index key and given arbitrary key
+  * Data members
+* Bw Tree
+  * [ ] **implement from scratch**
+* Bw Tree Index
+  * [ ] **use the bw tree to implement the index interface**
+# Lock free primitives
+* [Atomic operations library - cppreference.com](http://en.cppreference.com/w/cpp/atomic)
+  * [Data Structures](http://en.cppreference.com/w/cpp/atomic/atomic)
+    * `std::atomic<T*>`
+  * [CAS in C++](http://en.cppreference.com/w/cpp/atomic/atomic_compare_exchange)
+    * `
+    bool compare_exchange_weak( T& expected, T desired, std::memory_order success, std::memory_order failure );
+    bool compare_exchange_weak( T& expected, T desired, std::memory_order success, std::memory_order failure ) volatile;
+    bool compare_exchange_weak( T& expected, T desired, std::memory_order order=std::memory_order_seq_cst );
+    bool compare_exchange_weak( T& expected, T desired, std::memory_order order=std::memory_order_seq_cst ) volatile;
+    bool compare_exchange_strong( T& expected, T desired, std::memory_order success, std::memory_order failure );
+    bool compare_exchange_strong( T& expected, T desired, std::memory_order success, std::memory_order failure ) volatile;
+    bool compare_exchange_strong( T& expected, T desired, std::memory_order order = std::memory_order_seq_cst );
+    bool compare_exchange_strong( T& expected, T desired, std::memory_order order = std::memory_order_seq_cst ) volatile;
+    `
+    * [std::memory_order](http://en.cppreference.com/w/cpp/atomic/memory_order)
+      * std::memory_order specifies how regular, non-atomic memory accesses are to be ordered around an atomic operation.
+# Multicore data structures 
+* delta updates using CAS to update pointer references
