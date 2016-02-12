@@ -1,6 +1,15 @@
 [Project #2 - Concurrent Index - CMU 15-721 :: Database Systems (Spring 2016)](http://15721.courses.cs.cmu.edu/spring2016/project2.html)
 
 # B+ Tree
+* Using [stx::btree:multimap](https://panthema.net/2007/stx-btree/)
+   * Store key and data in two parallel arrays on each B+ tree node
+   * Create a temporary copy of each (key,data) using std::pair during traversal
+
+* [btree_index.cpp](https://github.com/larryxiao/15721/blob/master/src/backend/index/btree_index.cpp)
+   * InsertEntry() - Lookup the key, Use write index lock, Use the B-Tree API to insert, Release index write lock
+
+# Notes
+  * [ ] **Can stx::btree be augmented with Bw-tree bookkeeping, instead of a clean-slate B+ Tree design?**
 
 # Bw Tree
 
@@ -46,14 +55,3 @@ bool compare_exchange_strong( T& expected, T desired, std::memory_order order = 
 
 # Multicore data structures 
 * delta updates using CAS to update pointer references
-
-# Current Implementation
-* Using [stx::btree:multimap](https://panthema.net/2007/stx-btree/)
-   * Store key and data in two parallel arrays on each B+ tree node
-   * Create a temporary copy of each (key,data) using std::pair during traversal
-
-* [btree_index.cpp](https://github.com/larryxiao/15721/blob/master/src/backend/index/btree_index.cpp)
-   * InsertEntry() - Lookup the key, Use write index lock, Use the B-Tree API to insert, Release index write lock
-
-# Notes
-  * [ ] **Can stx::btree be augmented with Bw-tree bookkeeping, instead of a clean-slate B+ Tree design?**
