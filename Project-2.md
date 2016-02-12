@@ -25,7 +25,9 @@
     
 * [btree_index.cpp](https://github.com/larryxiao/15721/blob/master/src/backend/index/btree_index.cpp)
    * InsertEntry() - Lookup the key, Use write index lock, Use the B-Tree API to insert, Release index write lock
-   * DeleteEntry() - Acquire write lock, Search for pairs with the matching **ItemPointer** location, keep trying till a match is found, release write lock
+   * DeleteEntry() - Acquire write lock, Search for pairs with the matching **ItemPointer** location, keep trying 
+till a match is found, release write lock
+   * 
 
 # Notes
   * [ ] **Can stx::btree be augmented with Bw-tree bookkeeping, instead of a clean-slate B+ Tree design?**
