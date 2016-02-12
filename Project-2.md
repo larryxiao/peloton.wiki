@@ -27,7 +27,8 @@
    * InsertEntry() - Lookup the key, Use write index lock, Use the B-Tree API to insert, Release index write lock
    * DeleteEntry() - Acquire write lock, Search for pairs with the matching **ItemPointer** location, keep trying 
 till a match is found, release write lock
-   * 
+   * Scan() -
+        * SPECIAL CASE:- Checking if leftmost column is equal. If yes, ```ConstructLowerBoundKeyTuple()```
 
 # Notes
   * [ ] **Can stx::btree be augmented with Bw-tree bookkeeping, instead of a clean-slate B+ Tree design?**
