@@ -55,5 +55,5 @@ bool compare_exchange_strong( T& expected, T desired, std::memory_order order = 
 * [btree_index.cpp](https://github.com/larryxiao/15721/blob/master/src/backend/index/btree_index.cpp)
    * InsertEntry() - Lookup the key, Use write index lock, Use the B-Tree API to insert, Release index write lock
 
-* Note:
-  * [ ] Can stx::btree be augmented with the Bw-tree bookkeeping, instead of a clean-slate B+ Tree design?
+# Notes
+  * [ ] **Can stx::btree be augmented with the Bw-tree bookkeeping, instead of a clean-slate B+ Tree design?**
