@@ -1,25 +1,28 @@
 [Project #2 - Concurrent Index - CMU 15-721 :: Database Systems (Spring 2016)](http://15721.courses.cs.cmu.edu/spring2016/project2.html)
 
 # B+ Tree
+
 # Bw Tree
+
 # Code Structure
 * Interface [index.h](https://github.com/cmu-db/peloton/blob/master/src/backend/index/index.h#L102)
   * Mutators
-  	* // insert an index entry linked to given tuple
-  	* `virtual bool InsertEntry(const storage::Tuple *key, const ItemPointer location) = 0;`
-  	* // delete the index entry linked to given tuple and location
-  	* `virtual bool DeleteEntry(const storage::Tuple *key, const ItemPointer location) = 0;`
+    * // insert an index entry linked to given tuple
+    * `virtual bool InsertEntry(const storage::Tuple *key, const ItemPointer location) = 0;`
+    * // delete the index entry linked to given tuple and location
+    * `virtual bool DeleteEntry(const storage::Tuple *key, const ItemPointer location) = 0;`
   * Accessors
-  	* // scan all keys in the index matching an arbitrary key
-  	* // scan the entire index, working like a sort
+    * // scan all keys in the index matching an arbitrary key
+    * // scan the entire index, working like a sort
   * STATS
   * Utilities
-	* // Generic key comparator between index key and given arbitrary key
+  * // Generic key comparator between index key and given arbitrary key
   * Data members
 * Bw Tree
   * [ ] **implement from scratch**
 * Bw Tree Index
   * [ ] **use the bw tree to implement the index interface**
+
 # Lock free primitives
 * [Atomic operations library - cppreference.com](http://en.cppreference.com/w/cpp/atomic)
   * [Data Structures](http://en.cppreference.com/w/cpp/atomic/atomic)
