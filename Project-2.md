@@ -25,7 +25,10 @@
   * [Data Structures](http://en.cppreference.com/w/cpp/atomic/atomic)
     * `std::atomic<T*>`
   * [CAS in C++](http://en.cppreference.com/w/cpp/atomic/atomic_compare_exchange)
-    * `
+    * compare_exchange_{weak/strong}(expected, desired, memory_order success, memory_order failure)
+    * [std::memory_order](http://en.cppreference.com/w/cpp/atomic/memory_order)
+      * std::memory_order specifies how regular, non-atomic memory accesses are to be ordered around an atomic operation.
+```
     bool compare_exchange_weak( T& expected, T desired, std::memory_order success, std::memory_order failure );
     bool compare_exchange_weak( T& expected, T desired, std::memory_order success, std::memory_order failure ) volatile;
     bool compare_exchange_weak( T& expected, T desired, std::memory_order order=std::memory_order_seq_cst );
@@ -34,8 +37,6 @@
     bool compare_exchange_strong( T& expected, T desired, std::memory_order success, std::memory_order failure ) volatile;
     bool compare_exchange_strong( T& expected, T desired, std::memory_order order = std::memory_order_seq_cst );
     bool compare_exchange_strong( T& expected, T desired, std::memory_order order = std::memory_order_seq_cst ) volatile;
-    `
-    * [std::memory_order](http://en.cppreference.com/w/cpp/atomic/memory_order)
-      * std::memory_order specifies how regular, non-atomic memory accesses are to be ordered around an atomic operation.
+```
 # Multicore data structures 
 * delta updates using CAS to update pointer references
