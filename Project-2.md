@@ -46,3 +46,10 @@ bool compare_exchange_strong( T& expected, T desired, std::memory_order order = 
 
 # Multicore data structures 
 * delta updates using CAS to update pointer references
+
+# Current Implementation
+* Using [stx::btree:multimap](https://panthema.net/2007/stx-btree/)
+** Store key and data in two parallel arrays on each B+ tree node
+** Create a temporary copy of each (key,data) using std::pair during traversal
+
+* btree_index.cpp
