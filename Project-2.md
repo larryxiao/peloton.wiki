@@ -41,5 +41,8 @@ bool compare_exchange_strong( T& expected, T desired, std::memory_order success,
 bool compare_exchange_strong( T& expected, T desired, std::memory_order order = std::memory_order_seq_cst );
 bool compare_exchange_strong( T& expected, T desired, std::memory_order order = std::memory_order_seq_cst ) volatile;
 ```
+## Programming in Lock-free Data Structures
+* [15410 L31_Lockfree](https://www.cs.cmu.edu/~410-s05/lectures/L31_LockFree.pdf)
+
 # Multicore data structures 
 * delta updates using CAS to update pointer references
