@@ -11,7 +11,7 @@
 
   * Design decisions
      * Tree structure update frequency
-     * List consolidation frequency - Once the length of the list reaches a certain value, force every new thread to perform consolidation. Using compare and swap (CAS), only one operation would succeed and every other thread resumes with a new (insert/delete operation) (recommended by the Hekaton paper)
+     * List consolidation frequency - Once the length of the list reaches a certain value, force every new thread to perform consolidation. Using compare and swap (CAS), only one operation would succeed and every other thread resumes with a new insert/delete operation (recommended by the Hekaton paper)
      * Implementation of Epoch Table (Concurrent Skip Lists were recommended by Andy)
 
 * Software Design
