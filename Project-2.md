@@ -1,4 +1,26 @@
 [Project #2 - Concurrent Index - CMU 15-721 :: Database Systems (Spring 2016)](http://15721.courses.cs.cmu.edu/spring2016/project2.html)
+# Plan
+* Required Data Structures
+  * Unordered Map of PageIDs to BTree physical pointer
+  * Custom B-tree implementation based on [stx::btree.h](https://github.com/bingmann/stx-btree/blob/master/include/stx/btree.h)
+     * Nodes can be of variable size
+     * Use separator and split entries to update tree structure
+     * Delta lists - Linked list of records to the corresponding page
+     * List consolidation
+     * Epoch based garbage collection (Epoch Table)
+
+  * Design decisions
+     * Tree structure update frequency
+     * List consolidation frequency - Once the length of the list reaches a certain value, force every new thread to perform consolidation. Using compare and swap (CAS), only one operation would succeed and every other thread resumes with a new (insert/delete operation) (recommended by the Hekaton paper)
+     * Implementation of Epoch Table (Concurrent Skip Lists were recommended by Andy)
+
+* Software Design
+  * Design an API for BW-tree analogous to the existing BTree implementation (i.e. InsertEntry(), DeleteEntry(), ScanAllKeys(), etc)
+  * Each node/page in our BwTree just needs to maintain the PageIDs of the children -> logical pointer
+  * Only the standard search algorithm needs to be implemented similar to standard B+ trees
+  * Insert and Deleted modified to support Deltas and Consolidation
+
+To be further updated after reading [stx::btree.h](https://github.com/bingmann/stx-btree/blob/master/include/stx/btree.h). Bulk of the code could be reused from here.
 
 # B+ Tree
 * Using [stx::btree:multimap](https://panthema.net/2007/stx-btree/)
