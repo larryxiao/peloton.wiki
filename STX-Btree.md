@@ -33,7 +33,13 @@
   * SetSlot() -> Sets key pair in the node's slot
   * Pair-to-Value converters
  * Copy recursive - Deep copy
- 
+
+# Insert
+* Traverse the tree recursively using insert_descend()
+* Try to add the key, in the current node
+* If the node has an overflow, split the node, inform the parent about the split 
+* At parent, if it is also full, split and add the node to the appropriate split
+
 # Search
   * Node search
     * find_lower(n) - Use binary search to find the first key <= n
