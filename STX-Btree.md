@@ -14,23 +14,17 @@
   * UsedAsSet flag
 
 * Empty tree, Copy and Range constructors
-
 * Key comparator primitives
- 
 * Memory management - Allocate, Initialize, Delete, Copy, Clear (full tree de-allocation)
-
 * Set the number of leaf slot and inner-node slots. Make these values public.
-
 * Node parent struct
   * Level, # of slots used
-
 * Inner Node (extends Node)
   * Allocator
   * Keys
   * Pointers to children
   * Initializers
   * IsFull, IsEmpty checkers
-
 * Leaf Node (extends Node)
   * Allocator
   * Doubly Linked List: Pointers to next and previous nodes
@@ -38,10 +32,8 @@
   * full/underflow checkers
   * SetSlot() -> Sets key pair in the node's slot
   * Pair-to-Value converters
-
  * Copy recursive - Deep copy
- * 
-
+ 
 # Search
   * Node search
     * find_lower(n) - Use binary search to find the first key <= n
@@ -63,5 +55,3 @@
   * # of leaves
   * # of inner nodes 
   * # of available slots in each nodes
-  
-
