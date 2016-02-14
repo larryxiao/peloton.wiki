@@ -1,6 +1,6 @@
 #B-tree traits
 * Sets the traits (page size/node size) - set as 256kb to fit cache line
-* Decide suitable values for the analogous component in our Bw Tree (
+* Decide suitable values for the analogous component in our Bw Tree
 
 #B-tree class
 * Parameters:
