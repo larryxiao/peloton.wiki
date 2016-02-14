@@ -13,6 +13,12 @@
   * Allocator
   * UsedAsSet flag
 
+* Empty tree, Copy and Range constructors
+
+* Key comparator primitives
+ 
+* Memory management - Allocate, Initialize, Delete, Copy, Clear (full tree de-allocation)
+
 * Set the number of leaf slot and inner-node slots. Make these values public.
 
 * Node parent struct
@@ -31,4 +37,31 @@
   * Children's keys
   * full/underflow checkers
   * SetSlot() -> Sets key pair in the node's slot
-  * Pair-to-Value convertors
+  * Pair-to-Value converters
+
+ * Copy recursive - Deep copy
+ * 
+
+# Search
+  * Node search
+    * find_lower(n) - Use binary search to find the first key <= n
+    * find_upper(n) - Use binary search to find the first key > n
+    * exists() - Key existence B-Tree search
+    * find() - Look for key, return iterator to the key/data slot
+    * count(key) - Count the # of occurrences of the key in the tree
+    * lower_bound() - like find_lower(), returns an iterator
+    * upper_bound() - like find_upper(), returns an iterator
+    * equal_range() - Return both upper and lower bound for the key
+
+# Iterators
+  * Provide forward and reverse iterators
+  * Current node pointer
+  * *, ==, ++ and -- operator overloading
+
+# Statistics
+  * item count
+  * # of leaves
+  * # of inner nodes 
+  * # of available slots in each nodes
+  
+
