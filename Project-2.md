@@ -13,6 +13,7 @@
      * Tree structure update frequency
      * List consolidation frequency - Once the length of the list reaches a certain value, force every new thread to perform consolidation. Using compare and swap (CAS), only one operation would succeed and every other thread resumes with a new insert/delete operation (recommended by the Hekaton paper)
      * Implementation of Epoch Table (Concurrent Skip Lists were recommended by Andy)
+     * SMOs - maintain consistency during the updates ( Further, threads observing an in-progress SMO do not block, but rather take steps to complete the SMO
 
 * Software Design
   * Design an API for BW-tree analogous to the existing BTree implementation (i.e. InsertEntry(), DeleteEntry(), ScanAllKeys(), etc)
