@@ -1,5 +1,5 @@
 [Project #2 - Concurrent Index - CMU 15-721 :: Database Systems (Spring 2016)](http://15721.courses.cs.cmu.edu/spring2016/project2.html)
-# About Checkpoint Tests:
+# About Checkpoint Tests
 * First of all, there are no specific tests for the checkpoint, if we make reasonable progress then we should be fine. (Single Threaded was just an example, other example was to implement concurrent insert)
 * Basic tests in the testing suite:
   * Single Threaded insert
