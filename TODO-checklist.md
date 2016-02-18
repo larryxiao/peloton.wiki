@@ -54,3 +54,8 @@
 * Manually build a BwTree and run different search queries
   * Insert
   * Delete
+
+# Update
+- [ ] Make Leaf siblings singly linked, add next sibling logical ptr support to delta nodes
+- [ ] Decide Value type of mapping table
+- [ ] Add modify/update records
