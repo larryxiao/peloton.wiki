@@ -45,9 +45,9 @@
    * set_pid(pid)
    * get_pid()
    * delete_node() - per consolidation, free LL node right away (except base node)
-[] Get search working (finish search, make test cases)
-[] Split page + Merge page ()
-[] Insert, Delete (by Friday night)
+-[ ] Get search working (finish search, make test cases)
+-[ ] Split page + Merge page ()
+-[ ] Insert, Delete (by Friday night)
 
 # Testing plan:
 * Make unit tests for search
