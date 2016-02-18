@@ -35,9 +35,9 @@
 * Separator
 
 # Code plan:
-- [] Change OO design; get rid of DeltaChainType, make deltaRecords as node sub-types
-- [] Make latch free mapping table interface
-[ ] Make lock-free linked list for Nodes API
+- [ ] Change OO design; get rid of DeltaChainType, make deltaRecords as node sub-types
+- [ ] Make latch free mapping table interface
+- [ ] Make lock-free linked list for Nodes API
    * A linked list of nodes, each node comes with a next pointer
    * struct LL -> node *head, pid, atomic<> chain_length
    * insert() -  lock free using CAS, spin on CAS and ++ chain length on success
