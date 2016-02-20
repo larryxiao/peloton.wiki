@@ -47,8 +47,8 @@
   * Try to consolidate node
 
 * Check top delta record again: 
-   * IndexDelta(Node P): If key in range of Kp and Kq? Recurse using shortcut loigcal pointer to Q, else go down delta chain of P
-   * **DeleteIndex(Node P): Not 100% sure, discuss tomorrow**
+   * IndexDelta(Node P): If key in range of Kp and Kq? Recurse using shortcut logical pointer to Q, else go down delta chain of P
+   * **DeleteIndex(Node P): For now, If key in range of Kp and Kq? Recurse using shortcut logical pointer to Q, else go down delta chain of P**
    * DeltaSplitInner(Node P): If key < split key, go down delta chain of P, else, recurse using logical ptr of Q (right)
    * **MergeInner(Node P): Check split key. If < split key? go down delta chain of P. Else, recurse using logical ptr of Q. (VERIFY)**
    * Base inner node(Node P) : Do binary search on this node
