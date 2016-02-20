@@ -126,6 +126,6 @@
 # Points left to discuss
 * Delete case management (in bold here)
 * Search path maintenance and parent merge edge case handling - (fail operation, start again)
-* ~Current search implementation doesn't return till all possible SMO's / Consolidation are done. Find a workaround to this.~
+* ~ Current search implementation doesn't return till all possible SMO's / Consolidation are done. Find a workaround to this. ~
    
 
