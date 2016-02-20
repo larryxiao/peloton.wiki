@@ -28,19 +28,30 @@
 # binary_search(pid, key) 
 * returns position of found key in page (-1, otherwise)
 
-# do_tree_operation(key, fp *operation) - returns struct TreeOpResult
-* <operations could be search_leaf or update_leaf_delta_chain>
+# struct TreeOpResult
+* Tree operations include search, insert and delete
+* Search result - either operation failure or (true, value)
+* Insert result - either operation failure or success
+* Delete Result - either operation failure or success
+* Members:
+ * bool status : true, if op succeeded, false otherwise
+ * ValueType value : valid searched value, nullptr for other operations or cases
+
+# struct TreeOpResult do_tree_operation(key, fp *leaf_operation)
+* (leaf level operations could be search_leaf or update_leaf_delta_chain)
 * start from root
 * if top delta record is:
-  * RemoveNodeInner(Node P): Cancel current search, return TreeOpResult(false, nullptr, nullptr)
+  * RemoveNodeInner(Node P): Cancel current search, return TreeOpResult(false, nullptr)
 * If chain_length > consolidate_threshold_leaf:
-  * Try to consolidate node, continue for both success or failure
+  * Try to consolidate node]
 
 * Check top node again: 
    * IndexDelta(Node P): If key in range of Kp and Kq? Recurse using shortcut loigcal pointer to Q, else go down delta chain of P
    * **DeleteIndex(Node P): Not 100% sure, discuss tomorrow**
    * DeltaSplitInner(Node P): If key < split key, go down delta chain of P, else, recurse using logical ptr of Q (right)
-   * ** MergeInner(Node P): Check split key. If < split key? go down delta chain of P. Else, recurse using logical ptr of Q. (VERIFY) **
+   * **MergeInner(Node P): Check split key. If < split key? go down delta chain of P. Else, recurse using logical ptr of Q. (VERIFY)**
+   * Base inner node(Node P) : Do binary search on this node
+     * Search return value in node size range?
 
 * Reach here either after recursion or after traversing delta chain
 * result = (recursion return value or nullptr)
@@ -49,12 +60,21 @@
 * if record_count < merge_threshold:
   * do MergePage()
 * if result == nullptr:
-   * Delta chain traversal didn't eventually recurse. This is an exception case, return TreeOpResult(false, nullptr, nullptr)
+   * Delta chain traversal didn't eventually recurse. This is an exception case, return TreeOpResult(false, nullptr)
    * Otherwise, propagate lower result from recursion (return result;)
 
-# search_leaf(PID):
+# struct TreeOpResult search_leaf(PID):
 * check top node of delta chain
-  * RemoveNodeInner(Node P)? - Cancel current search, start search from leaf again
-  * ** MergeInner(Node P) - Discuss tomorrow **
+  * RemoveNodeInner(Node P)? - Cancel current search, return TreeOpResult(false, nullptr)
+* If chain_length > consolidate_threshold_leaf:
+  * Try to consolidate node
+
+* while key is not found?
+  * if we have reached base node? do binary search and return TreeOpResult(true, node[search_pos]) if binary search succeeded, 
+  * **MergeInner(Node P) - Discuss tomorrow**
+
+# Points left to discuss
+* Delete case management (in bold here)
+* Search path maintenance and parent merge edge case handling
    
 
