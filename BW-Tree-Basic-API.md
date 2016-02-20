@@ -8,6 +8,7 @@
 * int consolidate_threshold_inner : consolidation threshold for inner (maybe use different value from leaf, as inner delta chain might not grow much)
 * int split_threshold : threshold for split (maybe stick with same value for both inner and leaf nodes)
 * int merge_threshold : threshold for merge (maybe stick with same value for both inner and leaf nodes)
+* Maybe a level parameter to identify leaves? Add this parameter to Node struct.
 
 # Possible delta nodes
 * Built on inner nodes
