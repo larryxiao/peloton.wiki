@@ -7,5 +7,5 @@
   * Allocate Q 
     * with a side link to R ( updateSideLink(Q) )
     * copy keys to Q with values greater than Kq (need a function to find the center key from the delta chain - findSeperatorKeyFoSplit() )
-  *  Split![equation](http://www.sciweavers.org/tex2img.php?eq=1%2Bsin%28mc%5E2%29&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=)
+  *  Split ![equation](http://www.sciweavers.org/tex2img.php?eq=1%2Bsin%28mc%5E2%29&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=)
   *
