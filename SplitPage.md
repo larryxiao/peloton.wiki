@@ -2,7 +2,7 @@
 # Things to remember
 * All the operations (search, update, insert, delete) should consider splitpage() which is basically calling the function **after their work is done** and if the **keycount>OFThresh**. (keycount update is taken care by the operation). **Things are different for Consolidation (first consolidate then work)**.
 * **3 Steps to split**
-* [[https://github.com/larryxiao/15721/Selection_002.png | alt=3 Steps to split]]
+* [[https://github.com/larryxiao/blob/splitpage/15721/Selection_002.png | alt=3 Steps to split]]
 * Split in three steps
   * Allocate Q 
     * with a side link to R ( updateSideLink(Q) )
