@@ -6,6 +6,11 @@
 * Split in three steps
   * Allocate Q 
     * with a side link to R ( updateSideLink(Q) )
-    * copy keys to Q with values greater than Kq (need a function to find the center key from the delta chain - findSeperatorKeyFoSplit() )
-  *  Split \delta
-  *
+    * copy keys to Q with values greater than Kp (need a function to find the center key from the delta chain - findSeperatorKeyFoSplit() )
+    * If succeeds, then delete P->R side link
+  * Split delta is created with CAS on P
+    * sibling pointer to Q
+    * It stores Kp (sep. key for P,Q)
+  * Separator delta or the index delta is created with CAS on parent of P and R. 
+    * With Kp and Kq.
+    * Pointer to Q for [Kp,Kq)
