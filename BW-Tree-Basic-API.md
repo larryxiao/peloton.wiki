@@ -1,0 +1,60 @@
+# Lock Free Table
+* One static vector block
+
+# Bookeeping parameters
+* int chain_length : total length of delta chain (used by consolidate)
+* int record_count : net record count (-1 for deletes, used by split/merge)
+* int consolidate_threshold_leaf : consolidation threshold for leaf
+* int consolidate_threshold_inner : consolidation threshold for inner (maybe use different value from leaf, as inner delta chain might not grow much)
+* int split_threshold : threshold for split (maybe stick with same value for both inner and leaf nodes)
+* int merge_threshold : threshold for merge (maybe stick with same value for both inner and leaf nodes)
+
+# Possible delta nodes
+* Built on inner nodes
+  * IndexDelta (insert)
+  * DeleteIndex (delete)
+  * DeltaSplitInner (insert)
+  * RemoveNodeInner (delete)
+  * MergeInner (delete)
+
+* Built on leaf nodes
+  * DeltaInsert 
+  * DeltaDelete
+  * DeltaSplitLeaf (insert)
+  * RemoveNodeLeaf (delete)
+  * MergeLeaf (delete)
+
+
+# binary_search(pid, key) 
+* returns position of found key in page (-1, otherwise)
+
+# do_tree_operation(key, fp *operation) - returns struct TreeOpResult
+* <operations could be search_leaf or update_leaf_delta_chain>
+* start from root
+* if top delta record is:
+  * RemoveNodeInner(Node P): Cancel current search, return TreeOpResult(false, nullptr, nullptr)
+* If chain_length > consolidate_threshold_leaf:
+  * Try to consolidate node, continue for both success or failure
+
+* Check top node again: 
+   * IndexDelta(Node P): If key in range of Kp and Kq? Recurse using shortcut loigcal pointer to Q, else go down delta chain of P
+   * **DeleteIndex(Node P): Not 100% sure, discuss tomorrow**
+   * DeltaSplitInner(Node P): If key < split key, go down delta chain of P, else, recurse using logical ptr of Q (right)
+   * ** MergeInner(Node P): Check split key. If < split key? go down delta chain of P. Else, recurse using logical ptr of Q. (VERIFY) **
+
+* Reach here either after recursion or after traversing delta chain
+* result = (recursion return value or nullptr)
+* if record_count > split_threshold:
+  * do SplitPage()
+* if record_count < merge_threshold:
+  * do MergePage()
+* if result == nullptr:
+   * Delta chain traversal didn't eventually recurse. This is an exception case, return TreeOpResult(false, nullptr, nullptr)
+   * Otherwise, propagate lower result from recursion (return result;)
+
+# search_leaf(PID):
+* check top node of delta chain
+  * RemoveNodeInner(Node P)? - Cancel current search, start search from leaf again
+  * ** MergeInner(Node P) - Discuss tomorrow **
+   
+
