@@ -44,7 +44,7 @@
 * if top delta record is:
   * RemoveNodeInner(Node P): Cancel current search, return TreeOpResult(false, nullptr)
 * If chain_length > consolidate_threshold_leaf:
-  * Try to consolidate node]
+  * Try to consolidate node
 
 * Check top node again: 
    * IndexDelta(Node P): If key in range of Kp and Kq? Recurse using shortcut loigcal pointer to Q, else go down delta chain of P
