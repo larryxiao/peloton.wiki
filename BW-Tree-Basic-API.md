@@ -46,7 +46,7 @@
 * If chain_length > consolidate_threshold_leaf:
   * Try to consolidate node
 
-* Check top node again: 
+* Check top delta record again: 
    * IndexDelta(Node P): If key in range of Kp and Kq? Recurse using shortcut loigcal pointer to Q, else go down delta chain of P
    * **DeleteIndex(Node P): Not 100% sure, discuss tomorrow**
    * DeltaSplitInner(Node P): If key < split key, go down delta chain of P, else, recurse using logical ptr of Q (right)
