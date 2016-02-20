@@ -51,7 +51,11 @@
    * DeltaSplitInner(Node P): If key < split key, go down delta chain of P, else, recurse using logical ptr of Q (right)
    * **MergeInner(Node P): Check split key. If < split key? go down delta chain of P. Else, recurse using logical ptr of Q. (VERIFY)**
    * Base inner node(Node P) : Do binary search on this node
-     * Search return value in node size range?
+     * Search return value in node size range? 
+      * if child node is non-leaf, recurse into child node
+      * otherwise, call {result = leaf_operation()} on child node
+     * Search return value equal to max key vector size? Use sibling pointer and traverse sibling's delta chain
+     * Otherwise, error case, exit this loop
 
 * Reach here either after recursion or after traversing delta chain
 * result = (recursion return value or nullptr)
@@ -70,11 +74,57 @@
   * Try to consolidate node
 
 * while key is not found?
-  * if we have reached base node? do binary search and return TreeOpResult(true, node[search_pos]) if binary search succeeded, 
-  * **MergeInner(Node P) - Discuss tomorrow**
+  * DeltaInsert? If key matches, 
+    * True? return value
+    * False? continue P's chain traversal
+  * DeltaDelete? If key matches 
+    * True? return nullptr
+    * False? continue P's chain traversal
+  * DeltaSplitLeaf(Node P)? if key < Kp
+    * True? continue P's chain traversal
+    * False? take logical pointer to Q
+  * MergeSplitLeaf(Node P)? if key < Kp
+    * True? continue P's chain traversal
+    * False? take logical pointer to Q
+  * if we have reached base leaf node(Node P)? : Do binary search on this node
+     * Search return value in node size range? Return TreeOpResult(true, value)
+     * Search return value equal to max key vector size? Use sibling pointer and traverse sibling's delta chain
+     * Otherwise, error case, exit this loop
+* if record_count > split_threshold:
+ * do SplitPage()
+* if record_count < merge_threshold:
+ * do MergePage()
+
+# struct TreeOpResult update_leaf_delta_chain(PID, DeltaNodeType, Key, Value)
+* check top node of delta chain
+  * RemoveNodeInner(Node P)? - Cancel current search, return TreeOpResult(false, nullptr)
+* If chain_length > consolidate_threshold_leaf:
+  * Try to consolidate node
+
+* new_node = new (DeltaInsert/DeltaDelete)
+* Keep trying CAS on mapping_table[PID] till the new node is installed
+
+* if record_count > split_threshold:
+ * do SplitPage()
+* if record_count < merge_threshold:
+ * do MergePage()
+
+* operation succeeded, return TreeOpResult(true, nullptr)
+
+# BWTree::Search(key)
+* Keep trying do_tree_operation(key, search_leaf) till success
+* maybe give up after too many failures?
+
+# BWTree::Insert(key, value)
+* keep trying do_tree_operation(key, update_leaf_delta_chain) till success
+
+# BWTree::Delete(key, value)
+* keep trying do_tree_operation(key, update_leaf_delta_chain) till success
+
 
 # Points left to discuss
 * Delete case management (in bold here)
 * Search path maintenance and parent merge edge case handling
+* Current search implementation doesn't return till all possible SMO's / Consolidation are done. Find a workaround to this.
    
 
