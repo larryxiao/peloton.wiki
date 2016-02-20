@@ -14,3 +14,20 @@
   * Separator delta or the index delta is created with CAS on parent of P and R. 
     * With Kp and Kq.
     * Pointer to Q for [Kp,Kq)
+
+# Pseudo Code
+* bool splitPage(pPID, pParentPID)
+  * qPID = allocatePID()
+  * qPID->sibling = P->sibling
+  * Kp = getSeperatorKeyForSplit(pPID) //considers all the keys (insert/delete deltas as well) in the pPID node
+  * Kq = getHighKeyForP(pParentPID, Kp)
+  * splitDel = createSplitDeltaNode(qPID, Kp) //sibling pointer to Q
+  * CAS to Insert Split delta (splitDel) at pPID
+    * return false if failure else
+    * if success: P->sibling = NULL 
+  * CAS update with number of nodes(after split) on P 
+  * sepDel = createSeperatorDelta(pParentPID, Kp, Kq, Q) //it sets pointer to Q if range matches
+  * CAS to install sepDel
+
+# Issues
+* Consolidation with MergeDel, IndexDel
