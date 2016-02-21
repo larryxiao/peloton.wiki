@@ -31,3 +31,4 @@
 
 # Issues
 * Consolidation with MergeDel, IndexDel
+* setting sibling to NULL_PID, is that okay?
