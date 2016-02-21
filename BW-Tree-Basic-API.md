@@ -124,8 +124,9 @@
 
 
 # Points left to discuss
-* Delete case management (in bold here)
+* <del> Delete case management (in bold here) <del>
 * <del> Search path maintenance and parent merge edge case handling - (fail operation, start again) <del>
 * <del> Current search implementation doesn't return till all possible SMO's / Consolidation are done. Find a workaround to this. <del>
+* MERGE CORNER CASE - assumption: right node is the one to get deleted. What if left-most node has to get deleted?
    
 
