@@ -5,4 +5,4 @@
 
 ## Tentative work division
 
-* Siddharth - Making a new socket for memcached support, spawning worker threads to service the request
+* Siddharth - Making a new socket for memcached support, spawning worker threads to service the request, unit tests
