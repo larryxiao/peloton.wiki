@@ -1,8 +1,12 @@
-# YCSB Memcached (tested)
+# YCSB Memcached
 * get, gets, set, add, replace, delete, incr, decr, append, prepand, touch, stats, verbosity, quit, version, cas
 * Errors returned:
  * ERROR - in general
  * For increment on non-integer value: CLIENT_ERROR cannot increment or decrement non-numeric value
  * Invalid mem allocation or invalid mem access: CLIENT_ERROR bad data chunk
  * NOT_STORED
+
+* Running the workload: https://github.com/brianfrankcooper/YCSB/wiki/Running-a-Workload
+* Adding DB interface layer: https://github.com/brianfrankcooper/YCSB/wiki/Adding-a-Database
+* https://github.com/brianfrankcooper/YCSB/wiki/Using-the-Database-Libraries
 
