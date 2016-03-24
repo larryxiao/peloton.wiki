@@ -13,7 +13,7 @@
 * Schema design: Timestamp, Key, Value, flags, 
 
 * Pending
- * --check for CAS in YCSB, gets--
+ * --check for CAS in YCSB, gets
  * expiration time - Check for validity : exprTime==0 implies infinite ,CurrentTS-storedTS>exprTime then expired
  * size - need computation (key+value)?
  * flag - significance
