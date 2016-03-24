@@ -10,13 +10,11 @@
 * Adding DB interface layer: https://github.com/brianfrankcooper/YCSB/wiki/Adding-a-Database
 * https://github.com/brianfrankcooper/YCSB/wiki/Using-the-Database-Libraries
 
-* Schema design: Timestamp, Key, Value, flags, 
+* Schema design: timestamp, key, value, flag, size, exprTime
 
 * Pending
- * --check for CAS in YCSB, gets
- * expiration time - Check for validity : exprTime==0 implies infinite ,CurrentTS-storedTS>exprTime then expired
- * size - need computation (key+value)?
- * flag - significance
- * replace command
- * 
+ * ~~check for CAS in YCSB, gets~~
+ * expiration time - Check for validity : exprTime==0 implies infinite, CurrentTS-storedTS>exprTime then expired
+ * size - need computation (key+value)? if size-value > size(value), bad chunk error
+ * flag - significance? just store 32 bit unsigned integer in a different column
 
