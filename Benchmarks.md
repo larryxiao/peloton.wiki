@@ -10,9 +10,11 @@
 * Adding DB interface layer: https://github.com/brianfrankcooper/YCSB/wiki/Adding-a-Database
 * https://github.com/brianfrankcooper/YCSB/wiki/Using-the-Database-Libraries
 
+* Schema design: Timestamp, Key, Value, flags, 
+
 * Pending
- * > check for CAS in YCSB, gets
- * expiration time
+ * --check for CAS in YCSB, gets--
+ * expiration time - Check for validity : exprTime==0 implies infinite ,CurrentTS-storedTS>exprTime then expired
  * size - need computation (key+value)?
  * flag - significance
  * replace command
