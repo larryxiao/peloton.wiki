@@ -18,3 +18,11 @@
  * size - need computation (key+value)? if size-value > size(value), bad chunk error
  * flag - significance? just store 32 bit unsigned integer in a different column
 
+* SQL translation
+ * get - select on key (validate on )
+ * set - insert is exists update 
+ * add - insert (fail if exists)
+ * replace - update (fail if not exists)
+ * delete - delete from (NOT_FOUND if no rows are returned)
+
+
