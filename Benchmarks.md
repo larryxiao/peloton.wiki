@@ -11,7 +11,7 @@
 * https://github.com/brianfrankcooper/YCSB/wiki/Using-the-Database-Libraries
 
 * Pending
- * check for CAS in YCSB, gets
+ * > check for CAS in YCSB, gets
  * expiration time
  * size - need computation (key+value)?
  * flag - significance
